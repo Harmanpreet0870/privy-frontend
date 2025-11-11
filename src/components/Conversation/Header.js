@@ -18,7 +18,7 @@ import {
   Button
 } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
-import { VideoCamera, Phone, MagnifyingGlass, CaretDown, ArrowLeft, Trash } from "phosphor-react";
+import { CaretDown, ArrowLeft, Trash } from "phosphor-react";
 import { useDispatch } from "react-redux";
 import { toggleSidebar, updateSidebarType } from "../../redux/slices/app";
 import VideoCallDialog from "../../pages/Video_Call";
