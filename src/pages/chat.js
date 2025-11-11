@@ -188,7 +188,7 @@ const Chats = ({ onSelectChat }) => {
   const fetchChats = async () => {
     if (!currentUser) return;
     try {
-      const { data } = await axios.get("http://localhost:5000/api/chats", {
+      const { data } = await axios.get("https://privy-backend.onrender.com/api/chats", {
         headers: { Authorization: `Bearer ${currentUser.token}` },
       });
       setChats(data);
@@ -201,7 +201,7 @@ const Chats = ({ onSelectChat }) => {
   const fetchUsers = async () => {
     if (!currentUser) return;
     try {
-      const { data } = await axios.get("http://localhost:5000/api/auth/all", {
+      const { data } = await axios.get("https://privy-backend.onrender.com/api/auth/all", {
         headers: { Authorization: `Bearer ${currentUser.token}` },
       });
       const users = data.filter(u => u._id !== currentUser._id);
@@ -236,7 +236,7 @@ const Chats = ({ onSelectChat }) => {
 
       if (!existingChat) {
         const { data } = await axios.post(
-          "http://localhost:5000/api/chats",
+          "https://privy-backend.onrender.com/api/chats",
           { userId: userToChat._id },
           { headers: { Authorization: `Bearer ${currentUser.token}` } }
         );

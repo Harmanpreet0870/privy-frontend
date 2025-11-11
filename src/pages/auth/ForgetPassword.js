@@ -48,7 +48,7 @@ const ForgetPassword = () => {
     try {
       // Replace with your actual API endpoint
       const response = await axios.post(
-        "http://localhost:5000/api/auth/forgot-password",
+        "https://privy-backend.onrender.com/api/auth/forgot-password",
         { email: data.email }
       );
 

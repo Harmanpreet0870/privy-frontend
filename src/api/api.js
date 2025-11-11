@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const BASE_URL = "http://localhost:5000/api"; // backend URL
+const BASE_URL = "https://privy-backend.onrender.com/api"; // backend URL
 
 // Create axios instance
 const api = axios.create({

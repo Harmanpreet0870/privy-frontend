@@ -144,7 +144,7 @@ const Message = ({ chat, user, messagesMap, setMessagesMap, chats, setChats }) =
 
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:5000/api/messages", {
+      const res = await fetch("https://privy-backend.onrender.com/api/messages", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

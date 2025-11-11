@@ -59,7 +59,7 @@ export default function CallLogsPage() {
       if (!currentUser) return;
 
       try {
-        const { data } = await axios.get("http://localhost:5000/api/users", {
+        const { data } = await axios.get("https://privy-backend.onrender.com/api/users", {
           headers: { Authorization: `Bearer ${currentUser.token}` },
         });
 

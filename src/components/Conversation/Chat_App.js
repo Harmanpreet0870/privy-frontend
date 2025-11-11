@@ -17,7 +17,7 @@ const ChatApp = ({ user }) => {
   // Fetch chats from backend
   const fetchChats = async () => {
     try {
-      const { data } = await axios.get("http://localhost:5000/api/chats", {
+      const { data } = await axios.get("https://privy-backend.onrender.com/api/chats", {
         headers: { Authorization: `Bearer ${user.token}` },
       });
       console.log("✅ Chats loaded:", data.length);
@@ -131,7 +131,7 @@ const ChatApp = ({ user }) => {
     if (!messagesMap[chat._id]) {
       try {
         const { data } = await axios.get(
-          `http://localhost:5000/api/messages/${chat._id}`,
+          `https://privy-backend.onrender.com/api/messages/${chat._id}`,
           {
             headers: { Authorization: `Bearer ${user.token}` },
           }

@@ -7,7 +7,7 @@ const AddChatUser = ({ onChatSelected, user }) => {
 
   useEffect(() => {
     const fetchUsers = async () => {
-      const { data } = await axios.get("http://localhost:5000/api/auth/users", {
+      const { data } = await axios.get("https://privy-backend.onrender.com/api/auth/users", {
         headers: { Authorization: `Bearer ${user.token}` },
       });
       setUsers(data.filter(u => u._id !== user._id));
@@ -17,7 +17,7 @@ const AddChatUser = ({ onChatSelected, user }) => {
 
   const handleStartChat = async (otherUserId) => {
     const { data } = await axios.post(
-      "http://localhost:5000/api/chat",
+      "https://privy-backend.onrender.com/api/chat",
       { userId: otherUserId },
       { headers: { Authorization: `Bearer ${user.token}` } }
     );

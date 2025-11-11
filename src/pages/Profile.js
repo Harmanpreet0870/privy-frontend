@@ -30,7 +30,7 @@ function ProfilePage() {
         setLoading(false);
         return;
       }
-      const { data } = await axios.get("http://localhost:5000/api/auth/me", {
+      const { data } = await axios.get("https://privy-backend.onrender.com/api/auth/me", {
         headers: { Authorization: `Bearer ${storedUser.token}` },
       });
       setUser(data);

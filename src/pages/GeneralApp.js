@@ -123,7 +123,7 @@ const GeneralApp = () => {
   const fetchChats = async () => {
     if (!currentUser) return;
     try {
-      const { data } = await axios.get("http://localhost:5000/api/chats", {
+      const { data } = await axios.get("https://privy-backend.onrender.com/api/chats", {
         headers: { Authorization: `Bearer ${currentUser.token}` },
       });
       setChats(data);
@@ -204,7 +204,7 @@ const GeneralApp = () => {
     if (!messagesMap[chat._id]) {
       try {
         const { data } = await axios.get(
-          `http://localhost:5000/api/messages/${chat._id}`,
+          `https://privy-backend.onrender.com/api/messages/${chat._id}`,
           { headers: { Authorization: `Bearer ${currentUser.token}` } }
         );
         console.log("📥 Messages loaded:", data);
@@ -219,7 +219,7 @@ const GeneralApp = () => {
   const handleDeleteChat = async (chatId) => {
     try {
       const res = await axios.delete(
-        `http://localhost:5000/api/chats/${chatId}`,
+        `https://privy-backend.onrender.com/api/chats/${chatId}`,
         { headers: { Authorization: `Bearer ${currentUser.token}` } }
       );
 

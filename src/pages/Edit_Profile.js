@@ -197,7 +197,7 @@ function EditProfileDialog({ open, onClose, user, setUser }) {
 
     const fetchProfile = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/auth/me", {
+        const res = await axios.get("https://privy-backend.onrender.com/api/auth/me", {
           headers: { Authorization: `Bearer ${token}` },
         });
         setTempUser(res.data);
@@ -231,7 +231,7 @@ function EditProfileDialog({ open, onClose, user, setUser }) {
   const handleSave = async () => {
     try {
       const res = await axios.put(
-        "http://localhost:5000/api/auth/update",
+        "https://privy-backend.onrender.com/api/auth/update",
         {
           username: tempUser.username,
           avatar: tempUser.avatar,

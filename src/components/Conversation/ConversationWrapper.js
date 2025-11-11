@@ -100,7 +100,7 @@ const ConversationWrapper = ({
       
       try {
         console.log("📥 Loading messages for chat:", chatId);
-        const res = await fetch(`http://localhost:5000/api/messages/${chatId}`, {
+        const res = await fetch(`https://privy-backend.onrender.com/api/messages/${chatId}`, {
           headers: { Authorization: `Bearer ${user.token}` }
         });
         const data = await res.json();
@@ -132,7 +132,7 @@ const ConversationWrapper = ({
     setLoading(true);
     
     try {
-      const res = await fetch("http://localhost:5000/api/messages", {
+      const res = await fetch("https://privy-backend.onrender.com/api/messages", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
